@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Calendar, MapPin, ArrowRight, Clock, ChevronDown, Trophy, Swords, Award } from "lucide-react";
+import { Calendar, MapPin, ArrowRight, Clock, ChevronDown, Trophy, Award, ExternalLink } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
@@ -32,10 +32,10 @@ export const Hero = () => {
             </div>
 
             {/* Deadline Badge */}
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs sm:text-sm font-semibold shadow-sm">
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-500 text-xs sm:text-sm font-semibold shadow-sm">
               <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <span>
-                Round 1 Deadline: <strong className="text-foreground">22nd Nov 2026</strong>
+                Registration Last Date: <strong className="text-foreground">17th Dec 2026</strong>
               </span>
             </div>
           </motion.div>
@@ -61,87 +61,33 @@ export const Hero = () => {
             A National Platform for Future Innovators in Technology and Robotics
           </motion.p>
 
-          {/* Two-Round Overview Cards */}
+          {/* Grand Finale & Robo Rugby Overview Cards */}
           <motion.div
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.5 }}
             className="max-w-3xl mx-auto mb-8 sm:mb-10 grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 text-left"
           >
-            {/* Round 1 Card */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-card/80 backdrop-blur-md border border-primary/30 shadow-md flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-primary/20 text-primary font-bold text-xs tracking-wider uppercase">
-                    Round 1 • Online
-                  </span>
-                  <span className="text-xs text-primary font-semibold">Results: 25th Nov</span>
-                </div>
-                <h4 className="font-bold text-foreground text-base mb-1">Online Idea Submission</h4>
-                
-                {/* Theme Tag */}
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-primary/15 border border-primary/25 text-primary text-xs font-semibold my-1.5">
-                  <span className="text-muted-foreground font-normal">Theme:</span>
-                  <span className="font-bold text-foreground">Society Welfare</span>
-                </div>
-
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-1">
-                  Submit your project idea online by <strong className="text-foreground">22nd November</strong>. Teams are evaluated and selected purely based on their idea.
-                </p>
-
-                {/* Judgement Criteria Link */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    const el = document.getElementById("judgement-criteria");
-                    if (el) {
-                      el.scrollIntoView({ behavior: "smooth" });
-                    }
-                  }}
-                  className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary/80 transition-colors group cursor-pointer"
-                >
-                  <Award className="w-3.5 h-3.5 text-primary shrink-0" />
-                  <span className="underline underline-offset-4 decoration-primary/40 group-hover:decoration-primary">
-                    View Judgement Criteria (100 Marks)
-                  </span>
-                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                </button>
-              </div>
-
-              {/* Registration Link and Fee in Rectangular Box */}
-              <div className="pt-3 mt-3 border-t border-border/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-                <span className="text-xs text-muted-foreground font-medium">
-                  Fee: <strong className="text-foreground font-semibold">₹100</strong>
-                </span>
-                <Button
-                  size="sm"
-                  className="w-full sm:w-auto h-8 text-xs font-semibold glow-primary cursor-pointer"
-                  onClick={() => navigate('/registration?track=round1')}
-                >
-                  Register Now
-                  <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                </Button>
-              </div>
-            </div>
-
-            {/* Round 2 Card */}
+            {/* Grand Finale Card */}
             <div className="p-4 sm:p-5 rounded-2xl bg-card/80 backdrop-blur-md border border-secondary/30 shadow-md flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <span className="px-2.5 py-0.5 rounded-full bg-secondary/20 text-secondary font-bold text-xs tracking-wider uppercase">
-                    Round 2 • Physical
+                    Grand Finale • Physical
                   </span>
                   <span className="text-xs text-amber-500 font-semibold">Last Date: 17th Dec</span>
                 </div>
-                <h4 className="font-bold text-foreground text-base mb-1">Grand Finale on 20th Dec</h4>
+                <h4 className="font-bold text-foreground text-base mb-1">Future Innovators & AI</h4>
 
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-secondary/15 border border-secondary/25 text-secondary text-xs font-semibold my-1.5">
-                  <span className="text-muted-foreground font-normal">Venue:</span>
-                  <span className="font-bold text-foreground">Lucknow (LKO)</span>
+                  <span className="text-muted-foreground font-normal">Theme:</span>
+                  <span className="font-bold text-foreground">Society Welfare</span>
+                  <span className="text-muted-foreground">•</span>
+                  <span className="font-bold text-foreground">Lucknow</span>
                 </div>
 
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-1">
-                  Selected teams must complete registration by <strong className="text-foreground">17th December</strong> to showcase their physical working project in <strong className="text-foreground">Lucknow on 20th Dec</strong>.
+                  Complete registration by <strong className="text-foreground">17th December</strong> to showcase your physical working project at the Grand Finale in <strong className="text-foreground">Lucknow on 20th Dec</strong>.
                 </p>
 
                 {/* Judgement Criteria Link */}
@@ -169,48 +115,53 @@ export const Hero = () => {
                 </span>
                 <Button
                   size="sm"
-                  variant="outline"
-                  className="w-full sm:w-auto h-8 text-xs font-semibold border-secondary/50 text-secondary hover:bg-secondary/15 cursor-pointer"
-                  onClick={() => navigate('/registration?track=round2')}
+                  className="w-full sm:w-auto h-8 text-xs font-semibold glow-primary cursor-pointer"
+                  onClick={() => navigate('/registration?track=finale')}
                 >
-                  Finale Entry
+                  Register Now
                   <ArrowRight className="w-3.5 h-3.5 ml-1" />
                 </Button>
               </div>
             </div>
-          </motion.div>
 
-          {/* Robo Rugby Direct Entry Highlight */}
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.55 }}
-            className="max-w-3xl mx-auto mb-8 p-3.5 sm:p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-3 text-left shadow-sm"
-          >
-            <div className="flex items-center gap-3">
-              <span className="p-2 sm:p-2.5 rounded-xl bg-amber-500/20 text-amber-400 shrink-0">
-                <Swords className="w-4 h-4 sm:w-5 sm:h-5" />
-              </span>
+            {/* Robo Rugby Card */}
+            <div className="p-4 sm:p-5 rounded-2xl bg-card/80 backdrop-blur-md border border-amber-500/30 shadow-md flex flex-col justify-between">
               <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <h5 className="font-bold text-foreground text-sm">Robo Rugby: Direct Entry to Grand Finale</h5>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-amber-500/20 text-amber-400 border border-amber-500/40">
-                    No Round 1 Required
+                <div className="flex items-center justify-between mb-2">
+                  <span className="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xs tracking-wider uppercase">
+                    Arena Combat • Physical
                   </span>
+                  <span className="text-xs text-amber-500 font-semibold">Last Date: 17th Dec</span>
                 </div>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Pre-defined combat bot challenge (Fee: ₹1,500) — skip online idea submission and compete directly at the Lucknow Finale on 20th Dec!
+                <h4 className="font-bold text-foreground text-base mb-1">Robo Rugby Finale</h4>
+
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/25 text-amber-400 text-xs font-semibold my-1.5">
+                  <span className="text-muted-foreground font-normal">Class:</span>
+                  <span className="font-bold text-foreground">7th–12th</span>
+                  <span className="text-muted-foreground">•</span>
+                  <span className="font-bold text-foreground">Lucknow</span>
+                </div>
+
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-1">
+                  Build your wired or wireless combat bot to official specifications and compete in the <strong className="text-foreground">Lucknow Arena on 20th Dec</strong>.
                 </p>
               </div>
+
+              <div className="pt-3 mt-3 border-t border-border/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+                <span className="text-xs text-muted-foreground font-medium">
+                  Fee: <strong className="text-foreground font-semibold">₹1,500</strong>
+                </span>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="w-full sm:w-auto h-8 text-xs font-semibold border-amber-500/50 text-amber-400 hover:bg-amber-500/15 hover:text-amber-300 cursor-pointer"
+                  onClick={() => navigate('/registration?track=roborugby')}
+                >
+                  Register for Rugby
+                  <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                </Button>
+              </div>
             </div>
-            <Button
-              size="sm"
-              variant="outline"
-              className="w-full sm:w-auto shrink-0 text-xs font-semibold border-amber-500/40 text-amber-400 hover:bg-amber-500/20 hover:text-amber-300 cursor-pointer"
-              onClick={() => navigate('/registration?track=roborugby')}
-            >
-              Register for Rugby →
-            </Button>
           </motion.div>
 
           {/* Event Details */}
@@ -221,19 +172,27 @@ export const Hero = () => {
             className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2.5 sm:gap-6 mb-8 sm:mb-12 text-muted-foreground text-sm sm:text-base"
           >
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
-              <span className="font-medium">Round 1 Deadline: <span className="text-foreground font-semibold">22nd Nov 2026</span></span>
+              <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-amber-500" />
+              <span className="font-medium">Form Last Date: <span className="text-foreground font-semibold">17th Dec 2026</span></span>
             </div>
             <div className="hidden sm:block w-1 h-1 bg-muted-foreground rounded-full" />
             <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-amber-500" />
-              <span className="font-medium">R2 Form: <span className="text-foreground font-semibold">17th Dec</span> • Finale: <span className="text-foreground font-semibold">20th Dec 2026</span></span>
+              <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
+              <span className="font-medium">Grand Finale: <span className="text-foreground font-semibold">20th Dec 2026</span></span>
             </div>
             <div className="hidden sm:block w-1 h-1 bg-muted-foreground rounded-full" />
-            <div className="flex items-center gap-2">
-              <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-secondary" />
-              <span className="font-medium">Lucknow (Physical Event)</span>
-            </div>
+            <a
+              href="https://maps.app.goo.gl/sdi198VzokeorB7j8?g_st=aw"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 hover:text-secondary transition-colors group"
+            >
+              <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-secondary shrink-0" />
+              <span className="font-medium underline underline-offset-4 decoration-secondary/40 group-hover:decoration-secondary">
+                ABV Scientific Convention Center, Lucknow
+              </span>
+              <ExternalLink className="w-3.5 h-3.5 text-secondary/70 group-hover:text-secondary shrink-0" />
+            </a>
           </motion.div>
 
           {/* CTA Buttons */}

@@ -1,64 +1,64 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { FileText, CheckCircle2, Trophy, Calendar, MapPin, ArrowRight, Sparkles, Laptop, Swords, Award } from "lucide-react";
+import { CheckCircle2, Trophy, Calendar, MapPin, ArrowRight, Sparkles, Laptop, Swords, Award, ExternalLink } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
 const stages = [
   {
-    stage: "Round 1",
-    badge: "Stage 01 • Online",
+    stage: "Registration",
+    badge: "Step 01 • Online Form",
     badgeColor: "bg-primary/20 text-primary border-primary/30",
     icon: Laptop,
-    title: "Online Idea Submission",
-    date: "Last Date: 22nd November 2026",
+    title: "Grand Finale Registration",
+    date: "Last Date: 17th December 2026",
     dateIcon: Calendar,
     description:
-      "Submit your project idea, problem statement, and proposed technical solution online under the theme 'Society Welfare'. Participation is open to all eligible students.",
+      "Register your team online for Future Innovators, AI Innovation Challenge (Theme: 'Society Welfare'), or Robo Rugby Combat to book your Grand Finale slot.",
     keyPoints: [
-      "Theme: Society Welfare",
-      "Round 1 Fee: ₹100 per team",
-      "100% online idea submission",
-      "Judged purely on idea merit & innovation",
+      "Form Filling Last Date: 17th Dec 2026",
+      "Registration Fee: ₹1,500 per team",
+      "Open for Junior & Senior categories",
+      "Instant online confirmation",
     ],
-    highlight: "Deadline: 22nd Nov",
+    highlight: "Last Date: 17th Dec",
   },
   {
-    stage: "Evaluation",
-    badge: "Milestone • Announcement",
+    stage: "Preparation",
+    badge: "Step 02 • Build & Consent",
     badgeColor: "bg-amber-500/20 text-amber-500 border-amber-500/30",
     icon: CheckCircle2,
-    title: "Result Declaration",
-    date: "25th November 2026",
+    title: "Prototype & Guidelines",
+    date: "Before 20th December 2026",
     dateIcon: Calendar,
     description:
-      "The expert evaluation jury reviews all submitted ideas. Shortlisted teams advancing to the physical round in Lucknow will be declared.",
+      "Build and test your physical working project or combat bot. Download and complete the signed Participant Consent Form 2026 prior to arrival.",
     keyPoints: [
-      "Rigorous & fair expert evaluation",
-      "Shortlisted teams announced publicly",
-      "Official invitations & guidelines issued",
+      "Build working physical prototype / bot",
+      "Signed Participant Consent Form 2026",
+      "Follow official rules & bot specifications",
     ],
-    highlight: "Results on 25th Nov",
+    highlight: "Ready for Lucknow",
   },
   {
-    stage: "Round 2",
-    badge: "Stage 02 • Physical Finale",
+    stage: "Grand Finale",
+    badge: "Step 03 • Physical Finale",
     badgeColor: "bg-secondary/20 text-secondary border-secondary/30",
     icon: Trophy,
     title: "Grand Finale in Lucknow",
-    date: "Form Deadline: 17th Dec • Finale: 20th Dec 2026",
-    dateIcon: Calendar,
+    date: "20th December 2026",
+    dateIcon: MapPin,
     description:
-      "Selected teams complete form filling by 17th December and travel to Lucknow to bring their physical working project / prototype for live presentation & demonstration before national judges.",
+      "Travel to Lucknow with your physical working project or combat bot for live presentation, arena battles, and evaluation before national judges.",
     keyPoints: [
-      "Form Filling Last Date: 17th December 2026",
-      "Grand Finale Event: 20th December 2026 (Lucknow)",
-      "Round 2 Fee: ₹1,500 (for shortlisted teams)",
-      "Robo Rugby teams enter directly (No Round 1 needed)",
+      "Grand Finale Event: 20th December 2026",
+      "Venue: ABV Scientific Convention Center, Lucknow",
+      "Live jury demonstration & arena matches",
       "Compete for trophies & ₹50,000 cash prizes",
     ],
-    highlight: "Form Deadline: 17th Dec • Finale: 20th Dec",
+    mapUrl: "https://maps.app.goo.gl/sdi198VzokeorB7j8?g_st=aw",
+    highlight: "Finale: 20th Dec",
   },
 ];
 
@@ -132,7 +132,7 @@ export const HowToParticipate = () => {
             Competition <span className="text-gradient">Structure & Flow</span>
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed px-2">
-            The competition is conducted in two exciting stages — from online idea evaluation to the grand in-person showdown in Lucknow.
+            Register online, build your working prototype or combat bot, and compete live at the Grand Finale showdown in Lucknow.
           </p>
         </motion.div>
 
@@ -190,13 +190,25 @@ export const HowToParticipate = () => {
                       <span>{point}</span>
                     </div>
                   ))}
+                  {"mapUrl" in stage && stage.mapUrl && (
+                    <a
+                      href={stage.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary hover:underline pt-1"
+                    >
+                      <MapPin className="w-3.5 h-3.5" />
+                      <span>Open Venue in Google Maps</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
                 </div>
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Round 1 Judgement & Evaluation Criteria */}
+        {/* Grand Finale Judgement & Evaluation Criteria */}
         <motion.div
           id="judgement-criteria"
           initial={{ opacity: 0, y: 40 }}
@@ -217,7 +229,7 @@ export const HowToParticipate = () => {
                   Overall Judgement Criteria
                 </h3>
                 <p className="text-sm sm:text-base text-muted-foreground mt-1 max-w-2xl">
-                  All projects are evaluated objectively by our expert jury across these 7 core parameters throughout the competition — from Round 1 idea shortlisting to the Grand Finale live demonstration in Lucknow.
+                  All projects are evaluated objectively by our expert jury across these 7 core parameters during the Grand Finale live demonstration in Lucknow.
                 </p>
               </div>
 
@@ -262,7 +274,7 @@ export const HowToParticipate = () => {
                 <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                 <span>Theme Focus: <strong>"Society Welfare"</strong> carries high weightage (Social Impact & Innovation = 40% combined).</span>
               </span>
-              <span className="text-foreground/70 font-medium">Applies to Round 1 & Grand Finale (20th Dec 2026)</span>
+              <span className="text-foreground/70 font-medium">Applies to Grand Finale (20th Dec 2026)</span>
             </div>
           </div>
         </motion.div>
@@ -279,11 +291,11 @@ export const HowToParticipate = () => {
 
           <div className="relative z-10">
             <h3 className="text-2xl md:text-3xl font-bold mb-4 text-foreground">
-              How the Selection Process Works
+              How the Grand Finale Works
             </h3>
 
             <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-6">
-              Participation begins with the <strong className="text-foreground">online idea submission round</strong> closing on <strong className="text-primary">22nd November 2026</strong> under the theme <strong className="text-foreground">"Society Welfare"</strong> (Round 1 Fee: ₹100). Our evaluation panel will review all ideas and announce the results on <strong className="text-primary">25th November 2026</strong>. Only the selected teams advance to Round 2 (Round 2 Fee: ₹1,500). Finalist teams must complete their registration form by <strong className="text-amber-500">17th December 2026</strong> and participate physically in <strong className="text-secondary font-semibold">Lucknow on 20th December 2026</strong>, bringing their physical working project to compete for the national title and ₹50,000 cash prizes!
+              Register your team online for the <strong className="text-foreground">Grand Finale</strong> by <strong className="text-amber-500">17th December 2026</strong> (Registration Fee: ₹1,500). Teams showcase their physical working projects under the theme <strong className="text-foreground">"Society Welfare"</strong> in <strong className="text-secondary font-semibold">Lucknow on 20th December 2026</strong> before national judges to compete for the national title and ₹50,000 cash prizes!
             </p>
 
             <div className="max-w-2xl mx-auto mb-8 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-left flex items-start gap-3 shadow-sm">
@@ -292,13 +304,13 @@ export const HowToParticipate = () => {
               </span>
               <div>
                 <h4 className="font-bold text-foreground text-sm sm:text-base flex items-center gap-2">
-                  <span>Fast-Track for Robo Rugby</span>
+                  <span>Robo Rugby Combat Arena</span>
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30 uppercase">
-                    Direct Finale Entry
+                    Lucknow Finale
                   </span>
                 </h4>
                 <p className="text-xs sm:text-sm text-muted-foreground mt-1 leading-relaxed">
-                  Since Robo Rugby bot dimensions and arena match rules are standardized, participants <strong>bypass the Round 1 online idea submission</strong>. Build your bot to specifications and participate directly in the Lucknow Grand Finale on 20th December (Registration Fee: ₹1,500)!
+                  For Robo Rugby, bot dimensions and arena match rules are standardized. Build your combat bot to official specifications and participate in the Lucknow Grand Finale on 20th December (Registration Fee: ₹1,500)!
                 </p>
               </div>
             </div>
@@ -312,7 +324,7 @@ export const HowToParticipate = () => {
                   window.scrollTo(0, 0);
                 }}
               >
-                Submit Your Idea Online
+                Register for Grand Finale
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
               <Button
