@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, Calendar, Users, Trophy, AlertCircle, ArrowRight, Award, Sparkles, FileText, Download, ExternalLink } from "lucide-react";
+import { ArrowLeft, Calendar, Users, Trophy, AlertCircle, ArrowRight, Award, Sparkles, FileText, Download, ExternalLink, MapPin } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -34,13 +34,23 @@ export default function FutureInnovators() {
           <div className="grid md:grid-cols-3 gap-4 mb-12">
             <Card className="p-6">
               <Calendar className="h-8 w-8 text-primary mb-3" />
-              <h3 className="font-semibold mb-2">Round 1 Deadline</h3>
-              <p className="text-muted-foreground">November 22nd, 2026</p>
+              <h3 className="font-semibold mb-2">Registration Last Date</h3>
+              <p className="text-muted-foreground">December 17th, 2026</p>
             </Card>
             <Card className="p-6">
               <Trophy className="h-8 w-8 text-primary mb-3" />
-              <h3 className="font-semibold mb-2">Round 2 Finale</h3>
-              <p className="text-muted-foreground">December 20th, 2026 (Form Deadline: 17th Dec)</p>
+              <h3 className="font-semibold mb-2">Grand Finale</h3>
+              <p className="text-muted-foreground mb-1.5">December 20th, 2026</p>
+              <a
+                href="https://maps.app.goo.gl/sdi198VzokeorB7j8?g_st=aw"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-secondary hover:underline"
+              >
+                <MapPin className="w-3.5 h-3.5 shrink-0" />
+                <span>ABV Scientific Convention Center, Lucknow</span>
+                <ExternalLink className="w-3 h-3 shrink-0" />
+              </a>
             </Card>
             <Card className="p-6">
               <Users className="h-8 w-8 text-primary mb-3" />
@@ -103,25 +113,19 @@ export default function FutureInnovators() {
           <Card className="p-8 mb-8">
             <h2 className="text-3xl font-bold mb-6">Structure</h2>
             <p className="text-muted-foreground mb-6">
-              The competition will be held in two stages: an online idea submission round followed by the in-person Grand Finale in Lucknow.
+              Teams register online and bring their physical working project to compete at the in-person Grand Finale in Lucknow.
             </p>
             <div className="space-y-4">
-              <div className="border-l-4 border-primary pl-4">
-                <h3 className="font-bold text-xl mb-2">Round 1 – Online Idea Submission (Deadline: Nov 22, Results: Nov 25)</h3>
-                <p className="text-muted-foreground">
-                  Teams submit their problem statement, proposed solution, and technology online under the theme <strong>"Society Welfare"</strong> (Round 1 Fee: ₹100). Selection to the next round is purely based on the idea merit.
-                </p>
-              </div>
               <div className="border-l-4 border-secondary pl-4">
-                <h3 className="font-bold text-xl mb-2">Round 2 – Physical Finale in Lucknow (Form Deadline: Dec 17, Finale: Dec 20, 2026)</h3>
+                <h3 className="font-bold text-xl mb-2">Grand Finale – Lucknow (Form Deadline: Dec 17, Finale: Dec 20, 2026)</h3>
                 <p className="text-muted-foreground">
-                  Shortlisted teams complete registration by 17th December and travel to Lucknow to bring and showcase their physical working project before judges on 20th December (Round 2 Fee: ₹1,500).
+                  Teams complete registration by 17th December (Registration Fee: ₹1,500) under the theme <strong>"Society Welfare"</strong> and showcase their physical working project in Lucknow on 20th December.
                 </p>
               </div>
               <div className="border-l-4 border-primary pl-4">
-                <h3 className="font-bold text-xl mb-2">Final Presentations</h3>
+                <h3 className="font-bold text-xl mb-2">Live Presentations & Awards</h3>
                 <p className="text-muted-foreground">
-                  Top teams present their solutions at National Innovators Battle before a panel of judges, where the winners will be announced.
+                  Participating teams present their working solutions at National Innovators Battle before a panel of national judges, where the winners will be announced.
                 </p>
               </div>
             </div>
@@ -143,7 +147,7 @@ export default function FutureInnovators() {
             </div>
 
             <p className="text-muted-foreground mb-6">
-              All participating projects are evaluated by our expert jury panel across the following 7 parameters throughout the competition (governing both Round 1 online shortlisting and the Grand Finale live demonstration in Lucknow):
+              All participating projects are evaluated by our expert jury panel across the following 7 parameters during the Grand Finale live demonstration in Lucknow:
             </p>
 
             <div className="overflow-x-auto">

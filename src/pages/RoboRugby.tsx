@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, Calendar, Users, Trophy, AlertCircle, Ruler, Battery, Zap, Swords, CheckCircle2, ArrowRight, FileText, Download, ExternalLink } from "lucide-react";
+import { ArrowLeft, Calendar, Users, Trophy, AlertCircle, Ruler, Battery, Zap, Swords, CheckCircle2, ArrowRight, FileText, Download, ExternalLink, MapPin } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -27,10 +27,10 @@ export default function RoboRugby() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          {/* Direct Entry Highlight Pill */}
+          {/* Arena Highlight Pill */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-bold mb-4 shadow-sm">
             <Swords className="w-4 h-4" />
-            <span>Direct Finale Entry • No Round 1 Required</span>
+            <span>Combat Arena • Lucknow Grand Finale</span>
           </div>
 
           <h1 className="text-4xl md:text-6xl font-bold mb-4">
@@ -44,18 +44,28 @@ export default function RoboRugby() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
             <Card className="p-6 bg-card border-border">
               <Calendar className="h-8 w-8 text-secondary mb-3" />
-              <h3 className="font-semibold mb-1 text-foreground">Registration Deadline</h3>
-              <p className="text-sm text-muted-foreground">November 22nd, 2026</p>
+              <h3 className="font-semibold mb-1 text-foreground">Registration Last Date</h3>
+              <p className="text-sm text-muted-foreground">December 17th, 2026</p>
             </Card>
             <Card className="p-6 bg-card border-border">
               <Trophy className="h-8 w-8 text-amber-400 mb-3" />
-              <h3 className="font-semibold mb-1 text-foreground">Grand Finale (Lucknow)</h3>
-              <p className="text-sm text-muted-foreground">December 20th, 2026</p>
+              <h3 className="font-semibold mb-1 text-foreground">Grand Finale</h3>
+              <p className="text-sm text-muted-foreground mb-1.5">December 20th, 2026</p>
+              <a
+                href="https://maps.app.goo.gl/sdi198VzokeorB7j8?g_st=aw"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-amber-400 hover:underline"
+              >
+                <MapPin className="w-3.5 h-3.5 shrink-0" />
+                <span>ABV Scientific Convention Center, Lucknow</span>
+                <ExternalLink className="w-3 h-3 shrink-0" />
+              </a>
             </Card>
             <Card className="p-6 bg-card border-border">
               <Zap className="h-8 w-8 text-primary mb-3" />
               <h3 className="font-semibold mb-1 text-foreground">Registration Fee</h3>
-              <p className="text-sm font-bold text-gradient">₹1,500 (Direct Finale Entry)</p>
+              <p className="text-sm font-bold text-gradient">₹1,500 (Grand Finale)</p>
             </Card>
             <Card className="p-6 bg-card border-border">
               <Users className="h-8 w-8 text-secondary mb-3" />
@@ -72,17 +82,17 @@ export default function RoboRugby() {
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <h3 className="font-bold text-xl text-foreground">Direct Entry to Grand Finale</h3>
+                  <h3 className="font-bold text-xl text-foreground">Grand Finale Arena Entry</h3>
                   <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/40 uppercase">
-                    Bypasses Round 1
+                    Lucknow Finale
                   </span>
                   <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/40">
                     Fee: ₹1,500
                   </span>
                 </div>
                 <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  Unlike open-theme innovation projects where students formulate unique problem statements, the <strong>Robo Rugby challenge is already standardized</strong> with strict bot dimensions, weight constraints, and arena gameplay. 
-                  Therefore, <strong>there is no Round 1 online idea submission</strong>. Interested teams build their bot directly to the official technical specifications and register directly for the Grand Finale in Lucknow on <strong>December 20th, 2026 (Registration Fee: ₹1,500)</strong>!
+                  The <strong>Robo Rugby challenge is standardized</strong> with strict bot dimensions, weight constraints, and arena gameplay.
+                  Interested teams build their bot directly to the official technical specifications and register by <strong>December 17th</strong> for the Grand Finale in Lucknow on <strong>December 20th, 2026 (Registration Fee: ₹1,500)</strong>!
                 </p>
               </div>
             </div>
@@ -154,13 +164,13 @@ export default function RoboRugby() {
 
               <div className="border-l-4 border-amber-500 pl-4">
                 <h3 className="font-bold text-lg sm:text-xl mb-1 text-amber-400 flex items-center gap-2">
-                  <span>Step 2: Direct Finale Registration (Fee: ₹1,500)</span>
+                  <span>Step 2: Online Registration (Fee: ₹1,500)</span>
                   <span className="text-xs font-semibold px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 uppercase">
-                    No Round 1 Screening
+                    Last Date: 17th Dec
                   </span>
                 </h3>
                 <p className="text-sm sm:text-base text-muted-foreground">
-                  Skip the online idea submission phase. Register your team and bot (Entry Fee: ₹1,500) to secure your official match slot directly for the Lucknow arena.
+                  Register your team and combat bot by December 17th (Entry Fee: ₹1,500) to secure your official match slot for the Lucknow arena.
                 </p>
               </div>
 

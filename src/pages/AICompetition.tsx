@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, Calendar, Users, Trophy, AlertCircle, Brain, ArrowRight, Award, Sparkles } from "lucide-react";
+import { ArrowLeft, Calendar, Users, Trophy, AlertCircle, Brain, ArrowRight, Award, Sparkles, MapPin, ExternalLink } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -42,13 +42,23 @@ export default function AICompetition() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
             <Card className="p-6 bg-card border-border">
               <Calendar className="h-8 w-8 text-primary mb-3" />
-              <h3 className="font-semibold mb-1 text-foreground">Round 1 Deadline</h3>
-              <p className="text-sm text-muted-foreground">November 22nd, 2026</p>
+              <h3 className="font-semibold mb-1 text-foreground">Registration Last Date</h3>
+              <p className="text-sm text-muted-foreground">December 17th, 2026</p>
             </Card>
             <Card className="p-6 bg-card border-border">
               <Trophy className="h-8 w-8 text-secondary mb-3" />
-              <h3 className="font-semibold mb-1 text-foreground">Round 2 Finale</h3>
-              <p className="text-sm text-muted-foreground">December 20th, 2026 (Form Deadline: 17th Dec)</p>
+              <h3 className="font-semibold mb-1 text-foreground">Grand Finale</h3>
+              <p className="text-sm text-muted-foreground mb-1.5">December 20th, 2026</p>
+              <a
+                href="https://maps.app.goo.gl/sdi198VzokeorB7j8?g_st=aw"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-secondary hover:underline"
+              >
+                <MapPin className="w-3.5 h-3.5 shrink-0" />
+                <span>ABV Scientific Convention Center, Lucknow</span>
+                <ExternalLink className="w-3 h-3 shrink-0" />
+              </a>
             </Card>
             <Card className="p-6 bg-card border-border">
               <Users className="h-8 w-8 text-primary mb-3" />
@@ -60,19 +70,13 @@ export default function AICompetition() {
           <Card className="p-6 sm:p-8 mb-8 bg-card border-border">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-foreground">Competition Structure</h2>
             <p className="text-muted-foreground mb-6 leading-relaxed">
-              The competition is conducted across two evaluation stages: online submission of AI models / logic and an in-person finale in Lucknow.
+              Teams register online and bring their working AI model or prototype for live demonstration at the in-person Grand Finale in Lucknow.
             </p>
             <div className="space-y-4">
-              <div className="border-l-4 border-primary pl-4">
-                <h3 className="font-bold text-lg sm:text-xl mb-1 text-foreground">Round 1 – Online AI Idea Submission (Deadline: Nov 22, Results: Nov 25)</h3>
-                <p className="text-sm sm:text-base text-muted-foreground">
-                  Teams submit their AI problem statement, dataset approach, and proposed algorithm / prototype online under the theme <strong>"Society Welfare"</strong> (Round 1 Fee: ₹100). Teams are evaluated purely on innovation, ethical AI principles, and community impact.
-                </p>
-              </div>
               <div className="border-l-4 border-secondary pl-4">
-                <h3 className="font-bold text-lg sm:text-xl mb-1 text-foreground">Round 2 – Grand Finale in Lucknow (Form Deadline: Dec 17, Finale: Dec 20, 2026)</h3>
+                <h3 className="font-bold text-lg sm:text-xl mb-1 text-foreground">Grand Finale in Lucknow (Form Deadline: Dec 17, Finale: Dec 20, 2026)</h3>
                 <p className="text-sm sm:text-base text-muted-foreground">
-                  Shortlisted teams complete registration by 17th December and travel to Lucknow to present and demonstrate their working AI models, applications, or prototypes before national judges and industry mentors (Round 2 Fee: ₹1,500).
+                  Teams complete registration by 17th December (Registration Fee: ₹1,500) under the theme <strong>"Society Welfare"</strong> and travel to Lucknow on 20th December to present and demonstrate their working AI models, applications, or prototypes before national judges and industry mentors.
                 </p>
               </div>
             </div>
@@ -94,7 +98,7 @@ export default function AICompetition() {
             </div>
 
             <p className="text-muted-foreground mb-6 text-sm sm:text-base">
-              All AI projects are reviewed and scored by the jury panel across the following 7 parameters throughout the competition (governing both Round 1 online shortlisting and the Grand Finale in Lucknow):
+              All AI projects are reviewed and scored by the jury panel across the following 7 parameters during the Grand Finale in Lucknow:
             </p>
 
             <div className="overflow-x-auto">

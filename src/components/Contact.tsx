@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Mail, Globe, Phone, MapPin } from "lucide-react";
+import { Mail, Globe, Phone, MapPin, ExternalLink } from "lucide-react";
+
+const FINALE_MAPS_URL = "https://maps.app.goo.gl/sdi198VzokeorB7j8?g_st=aw";
 
 const contactInfo = [
   {
@@ -28,8 +30,8 @@ const contactInfo = [
   {
     icon: MapPin,
     label: "Finale Venue",
-    value: "Lucknow, Uttar Pradesh",
-    href: "https://maps.google.com/?q=Lucknow+Uttar+Pradesh",
+    value: "ABV Scientific Convention Center, Lucknow",
+    href: FINALE_MAPS_URL,
     color: "secondary",
   },
 ];
@@ -62,8 +64,8 @@ export const Contact = () => {
             <motion.a
               key={contact.label}
               href={contact.href}
-              target={contact.label === "Website" || contact.label === "Location" ? "_blank" : undefined}
-              rel={contact.label === "Website" || contact.label === "Location" ? "noopener noreferrer" : undefined}
+              target={contact.href.startsWith("http") ? "_blank" : undefined}
+              rel={contact.href.startsWith("http") ? "noopener noreferrer" : undefined}
               initial={{ opacity: 0, y: 50 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: index * 0.1 }}
@@ -93,18 +95,28 @@ export const Contact = () => {
           <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-3xl blur-xl" />
           <div className="relative bg-card border-2 border-primary/50 rounded-3xl p-8 md:p-12 text-center">
             <h3 className="text-2xl md:text-3xl font-bold mb-4 text-gradient">
-              Round 2 Grand Finale Venue
+              Grand Finale Venue
             </h3>
             <p className="text-xl text-foreground font-semibold mb-2">
-              Lucknow, Uttar Pradesh
+              Atal Bihari Vajpayee Scientific Convention Center
             </p>
             <p className="text-sm text-muted-foreground mb-4">
-              Physical event venue in Lucknow will be notified directly to shortlisted teams
+              Mahatma Gandhi Marg, King George's Medical University, Lucknow, Uttar Pradesh 226003
             </p>
             <p className="text-muted-foreground mb-6">
-              Join us on <span className="text-primary font-semibold">20th December 2026</span> in Lucknow where teams selected from Round 1 will bring their physical working projects to compete!
+              Join us on <span className="text-primary font-semibold">20th December 2026</span> in Lucknow where participating teams will bring their physical working projects and bots to compete!
             </p>
             <div className="flex flex-wrap justify-center gap-4">
+              <a
+                href={FINALE_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 text-white rounded-lg hover:bg-emerald-500 transition-colors font-medium shadow-sm"
+              >
+                <MapPin className="w-5 h-5" />
+                Open in Google Maps
+                <ExternalLink className="w-4 h-4" />
+              </a>
               <a
                 href="https://www.nibindia.org"
                 target="_blank"

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { CheckCircle, Calendar, MapPin, Home, FileText, Download } from "lucide-react";
+import { CheckCircle, Calendar, MapPin, Home, FileText, Download, ExternalLink } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -56,18 +56,26 @@ const ThankYou = () => {
                 <Calendar className="w-8 h-8 text-primary flex-shrink-0" />
                 <div>
                   <h3 className="font-semibold text-lg mb-1">Key Dates</h3>
-                  <p className="text-sm text-muted-foreground">Results Declaration: <strong className="text-foreground">25th Nov 2026</strong></p>
-                  <p className="text-sm text-muted-foreground">Round 2 Form Deadline: <strong className="text-amber-500">17th Dec 2026</strong></p>
-                  <p className="text-sm text-muted-foreground">Physical Finale: <strong className="text-primary">20th Dec 2026</strong></p>
+                  <p className="text-sm text-muted-foreground">Registration Last Date: <strong className="text-amber-500">17th Dec 2026</strong></p>
+                  <p className="text-sm text-muted-foreground">Grand Finale: <strong className="text-primary">20th Dec 2026</strong></p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 p-6 bg-muted/30 rounded-xl">
-                <MapPin className="w-8 h-8 text-secondary flex-shrink-0" />
+              <div className="flex items-start gap-4 p-6 bg-muted/30 rounded-xl">
+                <MapPin className="w-8 h-8 text-secondary flex-shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-semibold text-lg mb-1">Finale Venue</h3>
-                  <p className="text-foreground font-medium">Lucknow, Uttar Pradesh</p>
-                  <p className="text-muted-foreground text-xs">(In-person event for shortlisted teams)</p>
+                  <p className="text-foreground font-medium text-sm sm:text-base">Atal Bihari Vajpayee Scientific Convention Center</p>
+                  <p className="text-muted-foreground text-xs mb-2">Mahatma Gandhi Marg, KGMU, Lucknow, UP 226003</p>
+                  <a
+                    href="https://maps.app.goo.gl/sdi198VzokeorB7j8?g_st=aw"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary hover:underline"
+                  >
+                    <span>Open in Google Maps</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
                 </div>
               </div>
             </div>
@@ -75,12 +83,10 @@ const ThankYou = () => {
             <div className="mt-8 p-6 bg-primary/5 border border-primary/20 rounded-xl">
               <h3 className="font-semibold text-lg mb-2 text-primary">What's Next?</h3>
               <ul className="text-muted-foreground space-y-2 text-sm leading-relaxed">
-                <li>• <strong>Round 1 Idea Evaluation:</strong> The jury will review all online idea submissions under the theme "Society Welfare".</li>
-                <li>• <strong>Results Announced:</strong> Shortlisted teams will be declared on <strong>25th November 2026</strong>.</li>
-                <li>• <strong>Round 2 Finale (Lucknow):</strong> Qualified teams (Round 2 fee: ₹1,500) must complete form filling by <strong>17th December 2026</strong> and bring their physical working project to Lucknow on <strong>20th December 2026</strong> for live demonstration.</li>
+                <li>• <strong>Grand Finale (Lucknow):</strong> Prepare your physical working project / combat bot and report at <a href="https://maps.app.goo.gl/sdi198VzokeorB7j8?g_st=aw" target="_blank" rel="noopener noreferrer" className="text-secondary font-semibold underline underline-offset-2 hover:text-secondary/80">Atal Bihari Vajpayee Scientific Convention Center, Lucknow</a> on <strong>20th December 2026</strong>.</li>
                 <li>• <strong>Participant Consent Form:</strong> All teams traveling to Lucknow must carry a printed and signed copy of the <a href={consentFormPdf} download="NIB_ConsentForm_2026.pdf" className="text-secondary font-bold underline underline-offset-2 hover:text-secondary/80">Official Consent Form (Download PDF)</a>.</li>
                 <li>• <strong>Event Guidelines:</strong> Review the official <a href={generalRulesPdf} download="NIB_General_Rules_and_Regulations.pdf" className="text-primary font-bold underline underline-offset-2 hover:text-primary/80">Future Innovators Rules</a> or <a href={roboRugbyGuidelinesPdf} download="NIB_RoboRugby_Guidelines.pdf" className="text-amber-400 font-bold underline underline-offset-2 hover:text-amber-300">Robo Rugby Guidelines</a> for full competition specifications.</li>
-                <li>• Venue address, reporting schedules, and reporting guidelines will be sent via email.</li>
+                <li>• Reporting schedules and check-in guidelines will be sent via email.</li>
               </ul>
             </div>
           </motion.div>

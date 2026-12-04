@@ -32,9 +32,9 @@ const events = [
     icon: Swords,
     title: "Robo Rugby",
     category: "Combat & Arena",
-    badge: "Direct Finale Entry • No Round 1",
+    badge: "Combat Arena • Lucknow",
     badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/40",
-    description: "Build wired or wireless combat bots to battle in the arena and score goals. Bot specs are pre-defined — bypass Round 1 and compete directly in Lucknow (Fee: ₹1,500)!",
+    description: "Build wired or wireless combat bots to battle in the arena and score goals. Follow pre-defined bot specifications and compete in the Grand Finale at Lucknow (Fee: ₹1,500)!",
     grades: "Senior (7-12) • Fee: ₹1,500",
     color: "amber",
     link: "/events/robo-rugby",
@@ -141,7 +141,7 @@ export const Events = () => {
           className="mt-12 text-center bg-card border border-border rounded-2xl p-6 sm:p-8 max-w-4xl mx-auto"
         >
           <p className="text-base sm:text-lg text-muted-foreground">
-            <strong className="text-foreground">Note:</strong> Participants can register for multiple events. For Robo Rugby, bots compete directly in the Lucknow Arena without requiring Round 1 online idea evaluation.
+            <strong className="text-foreground">Note:</strong> Participants can register for multiple events at the Lucknow Grand Finale. Registration closes on 17th December 2026.
           </p>
         </motion.div>
       </div>
